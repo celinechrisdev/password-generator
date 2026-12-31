@@ -132,17 +132,11 @@ copyButton.addEventListener("click", () => {
 });
 
 function showCopySuccess() {
-  const parent = copyButton.parentElement;
+  const originalIcon = copyButton.innerHTML;
 
-  copyButton.outerHTML = feather.icons.check.toSvg({
-    class: "copy-btn",
-  });
+  copyButton.innerHTML = feather.icons.check.toSvg();
 
   setTimeout(() => {
-    const checkIcon = parent.querySelector(".copy-btn");
-
-    checkIcon.outerHTML = feather.icons.copy.toSvg({
-      class: "copy-btn",
-    });
+    copyButton.innerHTML = originalIcon;
   }, 1500);
 }
